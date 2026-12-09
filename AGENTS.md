@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Journal app
+- Access is per child: `child_members` maps a lowercased e-mail to a child with role `equipe` or `parent`; RLS (via `my_child_ids()` / `my_team_child_ids()`) is the only enforcement, UI role checks are cosmetic. Why: parents must never reach another child's notes.
+- Journal reads and writes go through the browser Supabase client under RLS (query options in `src/lib/journal-data.ts`), not server functions. Why: the session lives in the browser and RLS already scopes every row.
+- Note kinds, their form fields (tick boxes included) and the day summary live in `src/lib/journal.ts` as pure data/functions, tested in `src/test/journal.test.ts`. Why: adding an option or a kind is one edit, and screens stay generic.
+- A note is stored as `heure` / `valeur` / `detail` text; ticked boxes are joined into `valeur` as "Option (quantité), …". Why: same shape as the original app, and the summary parses it.
+- Schema changes must be additive (drops are rejected); `profiles` and `entries.author_name` are deprecated and unused.
+- Installable through `public/manifest.webmanifest` only; no service worker. Why: a worker breaks previews and offline was not requested.

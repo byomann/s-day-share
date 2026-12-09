@@ -1,0 +1,9 @@
+[
+  {"capability": "code", "source": "single index.html (vanilla JS)", "outcome": "rebuilt as app routes and components", "status": "verified", "next_action": ""},
+  {"capability": "schema", "source": "Google Apps Script backend (not in repo)", "outcome": "migrate: children, child_members, entries in Lovable Cloud", "status": "done", "next_action": ""},
+  {"capability": "records", "source": "Google Sheet behind the Apps Script (no export supplied)", "outcome": "migrate", "status": "pending", "next_action": "user may supply an export of past notes, or skip"},
+  {"capability": "auth identities", "source": "two shared codes (team / parents), no user accounts", "outcome": "replaced by personal accounts (email+password, Google); no users to import", "status": "done", "next_action": ""},
+  {"capability": "authorization", "source": "role from shared code", "outcome": "per-child e-mail membership with team/parent role enforced in the database", "status": "pending verification", "next_action": "verify with two accounts"},
+  {"capability": "installable app", "source": "manifest.json + empty sw.js", "outcome": "manifest-only home-screen support, no service worker", "status": "done", "next_action": ""},
+  {"capability": "external providers", "source": "none besides Apps Script", "outcome": "n/a", "status": "done", "next_action": ""}
+]

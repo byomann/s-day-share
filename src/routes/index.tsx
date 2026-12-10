@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
+import logo from "@/assets/logo-au-reve-d-enfant.webp.asset.json";
 import { Fanions } from "@/components/journal/Fanions";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -55,12 +56,12 @@ function Index() {
       <Fanions />
       <main className="mx-auto max-w-xl px-4 pt-10 pb-16 text-center">
         <img
-          src="/icon-192.png"
-          alt=""
-          width={96}
-          height={96}
+          src={logo.url}
+          alt="Au rêve d'enfant"
+          width={720}
+          height={491}
           fetchPriority="high"
-          className="mx-auto size-24 rounded-3xl"
+          className="mx-auto h-auto w-full max-w-xs"
         />
         <h1 className="mt-5 text-4xl font-extrabold text-titre">Mon Petit Journal</h1>
         <p className="mt-3 text-lg text-muted-foreground">
